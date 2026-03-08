@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Science Quiz Competition</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#4facfe,#00f2fe);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.quiz-container{
+background:white;
+width:600px;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h1{
+color:#333;
+}
+
+#question{
+font-size:20px;
+margin:20px 0;
+}
+
+.option{
+display:block;
+background:#f1f1f1;
+margin:10px 0;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.option:hover{
+background:#4facfe;
+color:white;
+}
+
+.correct{
+background:#4CAF50 !important;
+color:white;
+}
+
+.wrong{
+background:#ff4d4d !important;
+color:white;
+}
+
+#nextBtn{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+background:#4facfe;
+color:white;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+}
+
+#nextBtn:hover{
+background:#0077ff;
+}
+
+#score{
+font-size:22px;
+margin-top:20px;
+}
+
+.progress{
+margin-bottom:15px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<h1>📊Foundation Of Data Science Quiz</h1>
+
+<div class="progress" id="progress"></div>
+
+<div id="question"></div>
+
+<div id="options"></div>
+
+<button id="nextBtn">Next</button>
+
+<div id="score"></div>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+question:"1. Which of the following measures the spread of data around the mean?",
+options:["Median","Variance","Mode","Range"],
+answer:"Variance"
+},
+
+{
+question:"2. In probability theory, the sum of probabilities of all possible outcomes is",
+options:["0","1","10","Infinite"],
+answer:"1"
+},
+
+{
+question:"3. Which sampling technique gives each member equal chance?",
+options:["Stratified Sampling","Random Sampling","Systematic Sampling","Cluster Sampling"],
+answer:"Random Sampling"
+},
+
+{
+question:"4. Which method is used to handle missing data?",
+options:["Data imputation","Data deletion","Data transformation","Data partition"],
+answer:"Data imputation"
+},
+
+{
+question:"5. Which algorithm is used for clustering?",
+options:["Linear Regression","K-Means","Decision Tree","Logistic Regression"],
+answer:"K-Means"
+},
+
+{
+question:"6. Which measure is sensitive to extreme values?",
+options:["Median","Mode","Mean","Quartile"],
+answer:"Mean"
+},
+
+{
+question:"7. In a normal distribution, mean, median and mode are",
+options:["Different","Equal","Random","Undefined"],
+answer:"Equal"
+},
+
+{
+question:"8. Which technique reduces dimensionality?",
+options:["PCA","KNN","Decision Tree","Naive Bayes"],
+answer:"PCA"
+},
+
+{
+question:"9. Which is an unsupervised learning algorithm?",
+options:["Linear Regression","Logistic Regression","K-Means","Decision Tree"],
+answer:"K-Means"
+},
+
+{
+question:"10. Which measures linear relationship between variables?",
+options:["Variance","Correlation coefficient","Standard deviation","Mean"],
+answer:"Correlation coefficient"
+},
+
+{
+question:"11. Which distribution is common in data science?",
+options:["Normal Distribution","Circular Distribution","Square Distribution","Random Distribution"],
+answer:"Normal Distribution"
+},
+
+{
+question:"12. Which metric evaluates classification models?",
+options:["Accuracy","Mean","Variance","Standard deviation"],
+answer:"Accuracy"
+},
+
+{
+question:"13. Which is NOT a data science process step?",
+options:["Data collection","Data preprocessing","Data analysis","Data destruction"],
+answer:"Data destruction"
+},
+
+{
+question:"14. Which technique divides dataset into training and testing?",
+options:["Data splitting","Data cleaning","Data mining","Data clustering"],
+answer:"Data splitting"
+},
+
+{
+question:"15. Which visualizes relationship between variables?",
+options:["Histogram","Scatter plot","Pie chart","Bar graph"],
+answer:"Scatter plot"
+}
+
+];
+
+let current = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const nextBtn = document.getElementById("nextBtn");
+const scoreEl = document.getElementById("score");
+const progressEl = document.getElementById("progress");
+
+function loadQuiz(){
+
+const q = quiz[current];
+
+progressEl.innerHTML = `Question ${current+1} / ${quiz.length}`;
+
+questionEl.innerHTML = q.question;
+
+optionsEl.innerHTML = "";
+
+q.options.forEach(option =>{
+
+const btn = document.createElement("div");
+btn.innerHTML = option;
+btn.classList.add("option");
+
+btn.onclick = ()=>selectAnswer(btn,option);
+
+optionsEl.appendChild(btn);
+
+});
+
+}
+
+function selectAnswer(btn,option){
+
+const correct = quiz[current].answer;
+const allOptions = document.querySelectorAll(".option");
+
+allOptions.forEach(opt => opt.onclick=null);
+
+if(option === correct){
+
+btn.classList.add("correct");
+score++;
+
+}
+else{
+
+btn.classList.add("wrong");
+
+allOptions.forEach(opt=>{
+if(opt.innerHTML===correct){
+opt.classList.add("correct");
+}
+});
+
+}
+
+}
+
+nextBtn.onclick = ()=>{
+
+current++;
+
+if(current < quiz.length){
+
+loadQuiz();
+
+}
+else{
+
+questionEl.innerHTML="🎉 Quiz Completed!";
+optionsEl.innerHTML="";
+progressEl.innerHTML="";
+nextBtn.style.display="none";
+
+scoreEl.innerHTML=`🏆 Your Score: ${score} / ${quiz.length}`;
+
+}
+
+}
+
+loadQuiz();
+
+</script>
+
+</body>
+</html>
